@@ -882,6 +882,9 @@ class CodeSettings(BaseModel):
     # tried before the built-ins. Templates may use {path} {dir} {stem} {name}
     # {parent}. A path no recipe matches is reported run_unknown, never guessed.
     code_test_gate_run_templates: Annotated[str, JsonArray] = ""
+    # Maximum test files read when looking for calls into other definitions of an
+    # edited source file. Shared by code.test_gate and other test-link consumers.
+    code_test_gate_neighbor_limit: int = Field(default=200, ge=1, le=2**32 - 1)
 
     # Retrieval context (tokens) code.ask hands to synthesis when the caller
     # passes no token_budget; 0 means unlimited.

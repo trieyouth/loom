@@ -17,7 +17,6 @@ from server.code.app.symbol.edges import _GRAPH_EDGE_KINDS
 from server.code.domain.index import coverage_runs as cr
 from server.code.domain.index import test_conventions as tcv
 from server.code.domain.index.test_gate import (
-    NEIGHBOR_ROWS,
     Gate,
     GateInputs,
     build_gate,
@@ -267,11 +266,10 @@ async def link_tests(
     *,
     depth: int,
     read_limit: int,
-    neighbors: int,
     walk_only: bool = False,
 ) -> Links:
     """The test links of `touched` (rows of `symbol_rows`, the definitions of the edited
-    source files): the walk, at most `neighbors` file neighbours, the measured status and
+    source files): the walk, bounded file neighbours, the measured status and
     the test file named after each edited module, read together. A change that touches no
     definition (module-level lines) still has file neighbours and named tests. With
     `walk_only` the walk is the one read: `impacted` and `capped` are all the links hold."""
@@ -284,7 +282,12 @@ async def link_tests(
         return Links(impacted=impacted, capped=capped)
     (impacted, capped), near, (measured, coverage, cut), named = await asyncio.gather(
         walk,
-        repo.test_files_calling(org, ns, _other_definitions(symbol_rows, roots), limit=neighbors),
+        repo.test_files_calling(
+            org,
+            ns,
+            _other_definitions(symbol_rows, roots),
+            limit=settings.code_test_gate_neighbor_limit,
+        ),
         _coverage(repo, org, ns, touched),
         named_tests(repo, org, ns, _source_paths(symbol_rows)),
     )
@@ -382,7 +385,6 @@ async def definition_links(
         symbol_rows or found,
         depth=depth,
         read_limit=READ_LIMIT,
-        neighbors=NEIGHBOR_ROWS,
         walk_only=walk_only,
     )
     return found, paths, links

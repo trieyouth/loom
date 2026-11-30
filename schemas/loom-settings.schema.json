@@ -2428,6 +2428,13 @@
           "type": "integer",
           "description": "Fan-in at or above which the `uses` block says `skipped: hub` instead of listing sites. 0 = never."
         },
+        "code_test_gate_neighbor_limit": {
+          "default": 200,
+          "maximum": 4294967295,
+          "minimum": 1,
+          "type": "integer",
+          "description": "Maximum test files read when looking for calls into other definitions of an edited source file. Shared by code.test_gate and other test-link consumers."
+        },
         "code_test_gate_run_templates": {
           "default": "",
           "type": "string",

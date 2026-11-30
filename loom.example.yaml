@@ -1015,6 +1015,10 @@ settings:
   # no recipe matches is reported run_unknown, never guessed. [restart]
   # code_test_gate_run_templates: ""
 
+  # Maximum test files read when looking for calls into other definitions of an edited
+  # source file. Shared by code.test_gate and other test-link consumers. [restart]
+  # code_test_gate_neighbor_limit: 200
+
   # Retrieval context (tokens) code.ask hands to synthesis when the caller passes no
   # token_budget; 0 means unlimited. [restart]
   # code_ask_token_budget: 0

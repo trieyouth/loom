@@ -1899,6 +1899,36 @@
           "type": "string",
           "description": "GOPRIVATE and GONOSUMDB for the Go delta harness: module paths fetched directly, without the proxy or checksum database (a vanity import host). Empty = none."
         },
+        "code_scip_java_path": {
+          "default": "scip-java",
+          "type": "string",
+          "description": "The scip-java launcher: a name looked up on PATH, or a path."
+        },
+        "code_scip_jvm_bin_dir": {
+          "default": "",
+          "type": "string",
+          "description": "Directory holding java, mvn and scip-java when they are not on PATH; empty = PATH only."
+        },
+        "code_scip_jvm_delta_enabled": {
+          "default": true,
+          "type": "boolean",
+          "description": "JVM compiler-tier deltas: one scip-java + SemanticDB build per Maven module, one delta per pass, for entries with `scip_producer` \"jvm\". Needs java, mvn and scip-java; a host without them skips cleanly."
+        },
+        "code_scip_jvm_delta_interval_seconds": {
+          "default": 900,
+          "type": "integer",
+          "description": "Seconds between JVM delta passes."
+        },
+        "code_scip_jvm_delta_timeout_seconds": {
+          "default": 7200,
+          "type": "integer",
+          "description": "Seconds the JVM delta harness may run before it is killed; also the pass deadline."
+        },
+        "code_scip_jvm_m2_dir": {
+          "default": "var/m2cache",
+          "type": "string",
+          "description": "Root of the Maven local repositories kept across passes: one per entry beneath it (<root>/<org>/<namespace>), never shared between repositories."
+        },
         "code_scip_lock_dir": {
           "default": "var/cron/locks",
           "type": "string",

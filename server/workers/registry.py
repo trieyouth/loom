@@ -423,6 +423,14 @@ _WORKERS: tuple[_Worker, ...] = (
         max_pass_setting="code_scip_go_delta_timeout_seconds",
         max_pass_headroom=_TIER_HEADROOM_S,
     ),
+    _Worker(
+        "code_scip_jvm_delta",
+        "server.code.workers.scip_jvm_delta",
+        "code_scip_jvm_delta_enabled",
+        "code_scip_jvm_delta_interval_seconds",
+        max_pass_setting="code_scip_jvm_delta_timeout_seconds",
+        max_pass_headroom=_TIER_HEADROOM_S,
+    ),
     # The C++ tier's full re-index (seeds and heals scip_commit) and the
     # SQL <-> C++ crossref.
     _Worker(

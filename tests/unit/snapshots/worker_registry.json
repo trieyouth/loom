@@ -523,6 +523,20 @@
    }
   },
   {
+   "deadline_seconds()": 9000.0,
+   "due_scope": null,
+   "first_pass_due": null,
+   "has_first_pass_hook": false,
+   "idle_interval_seconds": null,
+   "interval_seconds": 900,
+   "max_pass_seconds": 9000.0,
+   "name": "code_scip_jvm_delta",
+   "owned_tables": [],
+   "pass_callable": {
+    "id": "server.code.workers.scip_jvm_delta:run_pass"
+   }
+  },
+  {
    "deadline_seconds()": 50400.0,
    "due_scope": null,
    "first_pass_due": null,
@@ -1242,6 +1256,20 @@
    }
   },
   {
+   "deadline_seconds()": 9000.0,
+   "due_scope": null,
+   "first_pass_due": null,
+   "has_first_pass_hook": false,
+   "idle_interval_seconds": null,
+   "interval_seconds": 900,
+   "max_pass_seconds": 9000.0,
+   "name": "code_scip_jvm_delta",
+   "owned_tables": [],
+   "pass_callable": {
+    "id": "server.code.workers.scip_jvm_delta:run_pass"
+   }
+  },
+  {
    "deadline_seconds()": 50400.0,
    "due_scope": null,
    "first_pass_due": null,
@@ -1886,6 +1914,20 @@
    "owned_tables": [],
    "pass_callable": {
     "id": "server.code.workers.scip_go_delta:run_pass"
+   }
+  },
+  {
+   "deadline_seconds()": 9000.0,
+   "due_scope": null,
+   "first_pass_due": null,
+   "has_first_pass_hook": false,
+   "idle_interval_seconds": null,
+   "interval_seconds": 900,
+   "max_pass_seconds": 9000.0,
+   "name": "code_scip_jvm_delta",
+   "owned_tables": [],
+   "pass_callable": {
+    "id": "server.code.workers.scip_jvm_delta:run_pass"
    }
   },
   {

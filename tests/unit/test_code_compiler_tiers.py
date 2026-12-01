@@ -178,3 +178,26 @@ def test_every_tier_names_workers_the_registry_builds() -> None:
         assert set(t.workers) <= built, (t.producer, set(t.workers) - built)
     deltas = {n for n in built if n.startswith("code_scip_") and n.endswith("_delta")}
     assert deltas <= {w for t in TIERS for w in t.workers}
+
+
+def test_the_jvm_tier_reports_its_own_watermark_and_worker() -> None:
+    jvm = next(t for t in TIERS if t.producer == "jvm")
+    assert jvm.watermark_key == "scip_commit_jvm"
+    assert jvm.workers == ("code_scip_jvm_delta",)
+    assert normalize_producer("scip-jvm") == "jvm"
+    from server.code.domain.index.compiler_tiers import SUFFIXES
+
+    assert SUFFIXES["jvm"] == (".java", ".scala")
+
+
+def test_a_jvm_entry_headlines_its_own_tier() -> None:
+    state = _state(
+        git_head=(TIP, "2026-09-18 17:50:15"),
+        scip_commit_jvm=(TIP, "2026-09-18 20:54:08"),
+    )
+    assert primary_producer("jvm", state) == "jvm"
+    tiers = compiler_tiers("jvm", state, {"scip_commit_jvm": 0})
+    jvm = next(t for t in tiers if t["producer"] == "jvm")
+    assert jvm["primary"] is True
+    assert jvm["commit"] == TIP
+    assert jvm["watermark_key"] == "scip_commit_jvm"

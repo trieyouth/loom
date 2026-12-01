@@ -59,6 +59,14 @@ TIERS: tuple[TierSpec, ...] = (
         ("code_scip_py_delta", "code_scip_apply"),
         "Per-merge delta in the tier's working tree; a first run indexes the tree.",
     ),
+    TierSpec(
+        "jvm",
+        "scip-java + semanticdb-scalac",
+        "Java / Scala",
+        "scip_commit_jvm",
+        ("code_scip_jvm_delta",),
+        "Per-merge delta over the Maven builds; one batch applies the whole window.",
+    ),
 )
 WATERMARK_KEYS: tuple[str, ...] = tuple(t.watermark_key for t in TIERS)
 
@@ -67,6 +75,7 @@ WATERMARK_KEYS: tuple[str, ...] = tuple(t.watermark_key for t in TIERS)
 # column, so a full run retires only the live paths its own producer could have emitted
 # — never another tier's documents.
 SUFFIXES: dict[str, tuple[str, ...]] = {
+    "jvm": (".java", ".scala"),
     "clang": (
         ".c",
         ".cc",

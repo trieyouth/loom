@@ -487,6 +487,12 @@ The code index's network git (clone, fetch, ls-remote, submodule update) through
 | `LOOM_CODE_SCIP_GO_JOBS` | `int` | `2` |  | Go modules the delta harness builds in parallel (about 4 GB of memory each). |
 | `LOOM_CODE_SCIP_GO_MODCACHE` | `str` | `'var/gocache'` |  | Root of the Go module caches kept across passes: one per entry beneath it (<root>/<org>/<namespace>), never shared between repositories. |
 | `LOOM_CODE_SCIP_GO_PRIVATE` | `str` | `''` |  | GOPRIVATE and GONOSUMDB for the Go delta harness: module paths fetched directly, without the proxy or checksum database (a vanity import host). Empty = none. |
+| `LOOM_CODE_SCIP_JVM_DELTA_ENABLED` | `bool` | `True` |  | JVM compiler-tier deltas: one scip-java + SemanticDB build per Maven module, one delta per pass, for entries with `scip_producer` "jvm". Needs java, mvn and scip-java; a host without them skips cleanly. |
+| `LOOM_CODE_SCIP_JVM_DELTA_INTERVAL_SECONDS` | `int` | `900` |  | Seconds between JVM delta passes. |
+| `LOOM_CODE_SCIP_JAVA_PATH` | `str` | `'scip-java'` |  | The scip-java launcher: a name looked up on PATH, or a path. |
+| `LOOM_CODE_SCIP_JVM_BIN_DIR` | `str` | `''` |  | Directory holding java, mvn and scip-java when they are not on PATH; empty = PATH only. |
+| `LOOM_CODE_SCIP_JVM_DELTA_TIMEOUT_SECONDS` | `int` | `7200` |  | Seconds the JVM delta harness may run before it is killed; also the pass deadline. |
+| `LOOM_CODE_SCIP_JVM_M2_DIR` | `str` | `'var/m2cache'` |  | Root of the Maven local repositories kept across passes: one per entry beneath it (<root>/<org>/<namespace>), never shared between repositories. |
 
 ### PR history
 

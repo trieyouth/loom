@@ -1388,6 +1388,23 @@ class CodeSettings(BaseModel):
     # GOPRIVATE and GONOSUMDB for the Go delta harness: module paths fetched directly,
     # without the proxy or checksum database (a vanity import host). Empty = none.
     code_scip_go_private: str = ""
+    # JVM compiler-tier deltas: one scip-java + SemanticDB build per Maven
+    # module, one delta per pass, for entries with `scip_producer` "jvm".
+    # Needs java, mvn and scip-java; a host without them skips cleanly.
+    code_scip_jvm_delta_enabled: bool = True
+    # Seconds between JVM delta passes.
+    code_scip_jvm_delta_interval_seconds: int = 900
+    # The scip-java launcher: a name looked up on PATH, or a path.
+    code_scip_java_path: str = "scip-java"
+    # Directory holding java, mvn and scip-java when they are not on PATH;
+    # empty = PATH only.
+    code_scip_jvm_bin_dir: str = ""
+    # Seconds the JVM delta harness may run before it is killed; also the
+    # pass deadline.
+    code_scip_jvm_delta_timeout_seconds: int = 7200
+    # Root of the Maven local repositories kept across passes: one per entry
+    # beneath it (<root>/<org>/<namespace>), never shared between repositories.
+    code_scip_jvm_m2_dir: str = "var/m2cache"
 
     # --- PR history ---
     # Merged-PR history sync (GitHub REST, cursor-resumable).

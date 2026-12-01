@@ -83,8 +83,9 @@ Structure is extracted twice. Each symbol and edge names its tier (`tier`: `scip
   `LOOM_CODE_READY_EMBED_COVERAGE` (0.95) of chunks carry a vector, `code.search`
   answers from its lexical legs and says so.
 - **Compiler tier.** SCIP indexes from `scip-clang` (C/C++), `scip-typescript`,
-  `scip-python` and `scip-go`, run by the `code_scip_*_delta` workers, with
-  `code_scip_full` seeding and re-indexing C/C++ entries (see
+  `scip-python`, `scip-go` and scip-java with the SemanticDB converter (Java /
+  Scala), run by the `code_scip_*_delta` workers, with `code_scip_full` seeding
+  and re-indexing C/C++ entries (see
   [code index operations](../../operations/code-index-operations.md#compiler-tier)). An
   external producer can upload with `code.scip_ingest`. It gives exact call, override
   and inheritance edges. Its C/C++, Go and TypeScript steps execute the repository's own
@@ -140,7 +141,8 @@ still gets file-level impact.
 | Angular component templates (`.component.html`)                                        | yes                   | the component as one unit                                                     | —                 |
 | Go (`.go`)                                                                             | yes                   | calls, inherits (interface embedding, structural implementation); SQL islands | `scip-go`         |
 | Rust (`.rs`)                                                                           | yes                   | calls, `use` imports, inherits (trait impls)                                  | —                 |
-| Java (`.java`)                                                                         | yes                   | calls (imports bind names, no import edges); SQL islands                      | —                 |
+| Java (`.java`)                                                                         | yes                   | calls (imports bind names, no import edges); SQL islands                      | scip-java         |
+| Scala (`.scala`)                                                                       | —                     | —                                                                             | scip-java + SemanticDB |
 | Shell (`.sh`, `.bash`, `.bats`, shebang, rc files)                                     | yes                   | calls (commands), `source` includes                                           | —                 |
 | Prisma (`.prisma`)                                                                     | yes                   | model relations                                                               | —                 |
 | Protocol Buffers (`.proto`), FlatBuffers (`.fbs`)                                      | yes                   | imports, type uses                                                            | —                 |
@@ -315,7 +317,8 @@ generated from the same schemas.
 
 - Only merged code on configured branches. Your working tree is yours to grep.
 - The fast-tier graph binds by name and declines ambiguous sites. Languages without a
-  compiler tier never answer `exact`.
+  compiler tier never answer `exact`. Scala has no fast lane; its compiler tier
+  serves the rows on its own.
 - Open pull requests are not indexed. `pr_number` on `code.callers` / `code.impact`
   overlays one open PR's post-image when the mirror holds its head
   (`git_fetch_pr_heads`); those edges carry tier `overlay`.

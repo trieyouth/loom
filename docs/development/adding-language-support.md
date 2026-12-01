@@ -108,16 +108,17 @@ A compiler tier pays off when fast-tier edges are ambiguous (overloads, dynamic 
 1. A harness that runs the indexer over the changed files of a commit range and converts
    its output to Loom's JSON delta: `scripts/scip_harness/` (`run_delta.sh`,
    `run_typescript_delta.sh`, `run_python_delta.sh`, `run_go_monorepo_delta.sh`,
-   `scip_to_delta.py`).
-2. A delta worker (`server/code/workers/scip_ts_delta.py`, `scip_py_delta.py` and
-   `scip_go_delta.py` are the models): its `run_pass` hands its `_run_repo` to
+   `run_jvm_delta.sh` (Java / Scala), `scip_to_delta.py`).
+2. A delta worker (`server/code/workers/scip_ts_delta.py`, `scip_py_delta.py`,
+   `scip_go_delta.py` and `scip_jvm_delta.py` are the models): its `run_pass` hands its `_run_repo` to
    `run_tier` in `server/code/app/index/compiler_tier.py`, which owns the entry loop, failure
    isolation and the full-run reset. It comes with its `LOOM_CODE_SCIP_<LANG>_DELTA_ENABLED` /
    `_INTERVAL_SECONDS` / `_TIMEOUT_SECONDS` settings
    ([adding a worker](adding-a-worker.md)). An external producer uploads through
    `code.scip_ingest` instead, and the `code_scip_apply` worker applies complete batches.
-3. A watermark key in `code_scip_apply`'s `watermark_key_for` and a `TierSpec` row, so
-   `code.index_status` and the dashboard report the tier.
+3. A watermark key in `code_scip_apply`'s `watermark_key_for` and a `TierSpec` row in
+   `server/code/domain/index/compiler_tiers.py` (with `SUFFIXES` for the paths it
+   retires), so `code.index_status` and the dashboard report the tier.
 
 Compiler-tier rows carry `tier='scip'`. Reads merge them with the fast tier by qualified name, preferring the compiler tier. Files the indexer skips, and commits before their delta lands, still read from the fast tier.
 

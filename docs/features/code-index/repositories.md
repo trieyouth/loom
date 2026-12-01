@@ -13,6 +13,15 @@ branch ([overview](overview.md#one-namespace-is-one-branch)).
 Self-service needs no operator or shell access for the fast tier. Compiler tiers are
 optional precision upgrades and need their language toolchain in the worker image.
 
+A compiler tier is chosen with `scip_producer` on the entry: `clang`,
+`typescript`, `go`, `python` or `jvm`. An entry that names none gets its
+tiers from its build files. The JVM tier is explicit only — a root `pom.xml`
+in a mixed-language repository claims nothing — and needs java, mvn and
+scip-java plus the `semanticdb-scalac` plugin declared on the Scala modules
+it should index ([the harness](../../../scripts/scip_harness/README.md) wires a
+fixture). Uploads apply only when `code_scip_apply_enabled` is on (it is off
+by default).
+
 ## Self-service repositories
 
 Needs `LOOM_CODE_SELF_SERVICE_ENABLED` and the `code_ingest` worker. Both are on by

@@ -8,7 +8,6 @@ the watermark untouched."""
 from __future__ import annotations
 
 import json
-import tempfile
 from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock, patch
@@ -65,9 +64,7 @@ def _host(monkeypatch, tmp_path: Path) -> tuple[Path, Path]:
     m2 = tmp_path / "m2"
     # resolve_checkout's own git operations are covered by the compiler-tier
     # tests; these tests stub it so the empty fixture dirs need no git history
-    monkeypatch.setattr(
-        w, "resolve_checkout", lambda cfg, producer: (checkout, bare, None)
-    )
+    monkeypatch.setattr(w, "resolve_checkout", lambda cfg, producer: (checkout, bare, None))
     monkeypatch.setattr(w.settings, "code_scip_checkout_dir", str(checkout))
     monkeypatch.setattr(w.settings, "code_git_dir", str(bare))
     monkeypatch.setattr(w.settings, "code_scip_jvm_bin_dir", str(tools))

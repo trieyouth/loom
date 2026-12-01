@@ -169,7 +169,7 @@ def _harness_env(cfg: RepoConfig, delta_path: Path, cache: Path) -> dict[str, st
 
 
 async def _run_harness(
-    checkout: Path, base: str, head: str, delta_path: Path, cfg: "RepoConfig"
+    checkout: Path, base: str, head: str, delta_path: Path, cfg: RepoConfig
 ) -> None:
     """`run_jvm_delta.sh` in DELTA_OUT mode: index, convert, write the JSON
     delta — no upload, no watermark read (the worker owns both)."""

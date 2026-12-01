@@ -1408,6 +1408,7 @@ class DeltaStream:
         full: bool = False,
         exclude_generated: bool = False,
         path_prefix: str = "",
+        delta_version: int = 1,
     ) -> None:
         scip_pb2 = _ensure_scip_pb2()
         data = _read_index(index_path)
@@ -1424,7 +1425,7 @@ class DeltaStream:
         self._claims_ctor_calls = (
             (changed is None or full) and self._run.src.available and self._run.is_cxx
         )
-        self.head = {"delta_version": 1, "commit": commit, "base": base}
+        self.head = {"delta_version": delta_version, "commit": commit, "base": base}
         self.files = self._files(data, scip_pb2, changed)
 
     def _files(self, data, scip_pb2, changed: set[str] | None):
@@ -1462,6 +1463,8 @@ def convert(
     full: bool = False,
     exclude_generated: bool = False,
     path_prefix: str = "",
+    delta_version: int = 1,
+    producer: str = "",
 ) -> dict:
     """The whole delta as one dict (the command line streams it instead).
     `changed`: the relative paths to emit (None = every document).
@@ -1482,6 +1485,7 @@ def convert(
         full=full,
         exclude_generated=exclude_generated,
         path_prefix=path_prefix,
+        delta_version=delta_version,
     )
     files = list(stream.files)
     return {**stream.head, "files": files, **stream.tail()}
@@ -1635,6 +1639,13 @@ def main() -> int:
         help="checkout to read source lines from for factory constructor calls; "
         "default: the index's project_root; '' disables",
     )
+    ap.add_argument(
+        "--delta-version",
+        type=int,
+        default=1,
+        help="1 for every tier but the JVM, whose version-2 batches an older "
+        "apply worker rejects during a rolling upgrade",
+    )
     args = ap.parse_args()
     if args.source_root and not Path(args.source_root).is_dir():
         # A root that names nothing maps no package directory: every TypeScript symbol
@@ -1664,6 +1675,7 @@ def main() -> int:
         full=args.full,
         exclude_generated=bool(args.exclude_generated),
         path_prefix=prefix,
+        delta_version=args.delta_version,
     )
 
     if args.dry_run:
